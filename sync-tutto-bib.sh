@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pull the latest tutto.bib from this repo into another project directory.
+# Pull the latest MASTER.bib from this repo, as tutto.bib, into another project directory.
 #
 # Usage:
 #   ./sync-tutto-bib.sh /path/to/other/project
@@ -31,10 +31,10 @@ if [ ! -d "$target" ]; then
 fi
 
 git -C "$repo_dir" fetch origin main
-git -C "$repo_dir" checkout origin/main -- tutto.bib
+git -C "$repo_dir" checkout origin/main -- MASTER.bib
 
 {
-  echo "% Synced from TUTTO (github.com/giannidiorestino/TUTTO) on $(date +%Y-%m-%d)"
-  cat "$repo_dir/tutto.bib"
+  echo "% Synced from TUTTO (github.com/giannidiorestino/TUTTO, MASTER.bib) on $(date +%Y-%m-%d)"
+  cat "$repo_dir/MASTER.bib"
 } > "$target/tutto.bib"
 echo "Copied tutto.bib into $target (dated $(date +%Y-%m-%d))"

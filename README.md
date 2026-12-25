@@ -1,6 +1,6 @@
 # TUTTO
 
-Master BibTeX bibliography (`tutto.bib`) shared across all writing projects.
+Master BibTeX bibliography (`MASTER.bib`) shared across all writing projects.
 
 This repo is the single source of truth for the bibliography. Individual
 project repos (including ones synced with Overleaf, which doesn't support
@@ -15,7 +15,7 @@ From this repo:
 ./sync-tutto-bib.sh /path/to/other/project
 ```
 
-This fetches the latest `tutto.bib` from `origin/main` and copies it into
+This fetches the latest `MASTER.bib` from `origin/main` and copies it, as `tutto.bib`, into
 the target directory. Then commit the change in that project's own repo
 as usual.
 
@@ -25,8 +25,8 @@ If you've been editing `tutto.bib` in a project instead of here, copy it
 back:
 
 ```
-cp /path/to/project/tutto.bib tutto.bib
-git add tutto.bib
+cp /path/to/project/tutto.bib MASTER.bib
+git add MASTER.bib
 git commit -m "Update bibliography"
 git push
 ```
@@ -41,8 +41,8 @@ a legacy 2-digit-year key next to its full 4-digit-year counterpart
 (e.g. `foo:99` and `foo:1999`).
 
 ```
-./dedup-tutto-bib.py tutto.bib          # dry run: report proposed merges
-./dedup-tutto-bib.py tutto.bib --apply  # write the merge (keeps tutto.bib.bak)
+./dedup-tutto-bib.py MASTER.bib         # dry run: report proposed merges
+./dedup-tutto-bib.py MASTER.bib --apply  # write the merge (keeps MASTER.bib.bak)
 ```
 
 Review the reported merges before trusting them, then commit as usual.
